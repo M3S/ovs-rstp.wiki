@@ -14,3 +14,4 @@ The need to test our implementation on more complex networks drove us towards th
 ### Test topology
 Figure 1 show the test network topology. There are four nodes, connected by five links and two endpoints, all the bridges and ports have the same priority The default priority for a bridge is 80:00, while for a port is 80.
 
+![](img/m3s_logo.jpg)
