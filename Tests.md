@@ -37,7 +37,7 @@ RSTP configures the network as shown in next figure. The Root Bridge is the one 
 
 As an example, the command ovs-vsctl list b s4 shows the information about the OVS-bridge4:
 
-`
+```
 root@mininet-vm:/home/mininet# ovs-vsctl list b s4
 _uuid               : 78ebdd83-85e6-4e5d-ac58-b5a880da8305
 controller          : []
@@ -59,7 +59,7 @@ rstp_status         : {rstp_bridge_id="80:00:44:44:44:44:44:44", rstp_bridge_por
 sflow               : []
 status              : {}
 stp_enable          : false
-`
+```
 
 In the _rstp_status_ field it is possible to notice that _OVS-bridge4_ recognizes _OVS-bridge1_ as the Root Bridge and that it can be reached from the interface _eth4_. Interfaces _eth2_ and _eth3_ are set to _Alternate/Discarding_ to avoid network loops.
 
