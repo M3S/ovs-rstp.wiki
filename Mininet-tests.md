@@ -3,7 +3,7 @@ Our first tests have been carried out by interconnecting several PCs running ovs
 The need to test our implementation on more complex networks drove us towards the use of [Mininet](http://mininet.org/) simulator with our modified Open vSwitch on nodes, which enabled us to create more complex topologies, with an arbitrary number of nodes and endpoints.
 
 ### Test topology
-The next figure shows the test network topology. There are four nodes, connected by five links and two endpoints, all the bridges and ports have the same priority The default priority for a bridge is 80:00, while for a port is 80.
+The next figure shows the test network topology. There are four nodes, connected by five links and two endpoints, all the bridges and ports have the same priority. The default priority for a bridge is 80:00, while for a port is 80.
 
 ![](img/fig1.png)
 
@@ -22,7 +22,7 @@ RSTP assign to each port a role, which determines the port state. The possible r
 
 ![](img/legenda.png)
 
-RSTP configures the network as shown in next figure. The Root Bridge is the one with the lower bridge ID and any other bridge configures its own ports to reach it with the lower cost. In this case the Root Bridge is OVS-bridge1 and because all the links have the same cost, the choice is made based on the port IDs (the lower the better). Links with a red "X" are excluded from the active topology.
+RSTP configures the network as shown in the next figure. The Root Bridge is the one with the lower bridge ID and any other bridge configures its own ports to reach it with the lower cost. In this case the Root Bridge is OVS-bridge1 and because all the links have the same cost, the choice is made based on the port IDs (the lower the better). Links with a red "X" are excluded from the active topology.
 
 ![](img/fig2.png)
 
@@ -79,7 +79,7 @@ listening on s2-eth2, link-type EN10MB (Ethernet), capture size 65535 bytes
 ```
 
 ### Changing the root bridge
-In order to force a different root bridge, we modify _OVS-bridge2_ priority:
+In order to force a different root bridge, we modify the priority of _OVS-bridge2_:
 ```
 ovs-vsctl set Bridge s2 other_config:rstp-priority=28672
 ```
@@ -128,7 +128,7 @@ listening on s2-eth2, link-type EN10MB (Ethernet), capture size 65535 bytes
 ```
 
 ### Faults
-We simulate now the fault of the 1-2 link. RSTP reconfigures the network as shown in next figure.
+We simulate now the fault of the 1-2 link. RSTP reconfigures the network as shown in the next figure.
 
 ![](img/fig4.png)
 
