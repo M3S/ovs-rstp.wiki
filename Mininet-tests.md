@@ -3,7 +3,7 @@ Our first tests have been carried out by interconnecting several PCs running ovs
 The need to test our implementation on more complex networks drove us towards the use of [Mininet](http://mininet.org/) simulator with our modified Open vSwitch on nodes, which enabled us to create more complex topologies, with an arbitrary number of nodes and endpoints.
 
 ### Test topology
-Next figure shows the test network topology. There are four nodes, connected by five links and two endpoints, all the bridges and ports have the same priority The default priority for a bridge is 80:00, while for a port is 80.
+The next figure shows the test network topology. There are four nodes, connected by five links and two endpoints, all the bridges and ports have the same priority The default priority for a bridge is 80:00, while for a port is 80.
 
 ![](img/fig1.png)
 
