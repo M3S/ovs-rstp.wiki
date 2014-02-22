@@ -2,7 +2,7 @@
 
 **ovs-rstp**  source code is available on [GitHub](https://github.com/M3S/ovs-rstp/).
 
-We describe here tow sets of functional tests performed on **ovs-rstp**: the first is carried out by interconnecting several instances of ovs-rstp on a Mininet simulator, the second being an interoperability test with commercial switches. Such tests has been carried out on **ovs-rstp** release [tag].
+We describe here two sets of functional tests performed on **ovs-rstp**: the first is carried out by interconnecting several instances of ovs-rstp on a Mininet simulator, the second being an interoperability test with commercial switches. Such tests has been carried out on **ovs-rstp** release [tag].
 
 * [[Mininet tests]]
 * [[Interoperability Tests]]
