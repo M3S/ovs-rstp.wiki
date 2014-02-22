@@ -1,16 +1,16 @@
-We perfomed an interoperability test between ovs-rstp and two commercial switches: a Cisco 3550 and a MikroTik Routerboard 750, connected as shown in next figure.
+We perfomed an interoperability test between ovs-rstp and two commercial switches: a Cisco 3550 and a MikroTik Routerboard 750, connected as shown in the next figure.
 
 ![](img/fig5.png)
 
-We then monitored the Root Bridge election processRSTP configured the network as shown in Figure 6. The Cisco 3550 is elected as the Root Bridge, due to its lower ID.
+We then monitored the Root Bridge election process. RSTP configured the network as shown in Figure 6. The Cisco 3550 is elected as the Root Bridge, due to its lower ID.
 
 ![](img/fig6.png)
 
-Next figure shows the Cisco information about the Spanning Tree. Being the Root Bridge, all its ports are Designated/Forwarding.
+The next figure shows the Cisco information about the Spanning Tree. Being the Root Bridge, all its ports are Designated/Forwarding.
 
 ![](img/fig7.png)
 
-The Mikrotik bridge configuration shows that the Cisco is the Root Bridge, reachable from the eth5 interface.
+The MikroTik bridge configuration shows that the Cisco is the Root Bridge, reachable from the eth5 interface.
 
 ![](img/fig8.png)
 
@@ -154,11 +154,11 @@ trunks              : []
 vlan_mode           : []
 ```
 
-We set the Mikrotik Routerboard priority to 70:00, in order for it to be the Root Bridge. RSTP reconfigures the network as shown in next figure.
+We set the MikroTik Routerboard priority to 70:00, in order for it to be the Root Bridge. RSTP reconfigures the network as shown in the next figure.
 
 ![](img/fig9.png)
 
-The Mikrotik Routerboard information panel shows itself as the Root Bridge.
+The MikroTik Routerboard information panel shows itself as the Root Bridge.
 
 ![](img/fig10.png)
 
@@ -306,13 +306,13 @@ trunks              : []
 vlan_mode           : []
 ```
 
-We now simulate a fault on the eth5 interface of the Mikrotik bridge. The Cisco will lose direct connection with the Root Bridge and RSTP will provide an alternative path to reach it.
+We now simulate a fault on the eth5 interface of the MikroTik bridge. The Cisco will lose direct connection with the Root Bridge and RSTP will provide an alternative path to reach it.
 
-RSTP reconfigures the network as shown in next figure.
+RSTP reconfigures the network as shown in the next figure.
 
 ![](img/fig12.png)
 
-The Mikrotik configuration does not change, while the Cisco 3550 updates its own configuration:
+The MikroTik configuration does not change, while the Cisco 3550 updates its own configuration:
 
 ![](img/fig13.png)
 
