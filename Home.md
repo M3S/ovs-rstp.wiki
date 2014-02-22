@@ -1,4 +1,4 @@
-**ovs-rstp** is an implementation of the Rapid Spanning Tree Protocol (RSTP) on the Open vSwitch virtual switch.  RSTP is defined [IEEE 802.1D-2004](http://standards.ieee.org/getieee802/download/802.1D-2004.pdf) as a set state machines that interoperates using shared variables.
+**ovs-rstp** is an implementation of the Rapid Spanning Tree Protocol (RSTP) on the Open vSwitch virtual switch.  RSTP is defined [IEEE 802.1D-2004](http://standards.ieee.org/getieee802/download/802.1D-2004.pdf) as a set of state machines that interoperate using shared variables.
 
 **ovs-rstp**  source code is available on [GitHub](https://github.com/M3S/ovs-rstp/).
 
