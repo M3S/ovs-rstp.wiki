@@ -1,6 +1,6 @@
 Our first tests have been carried out by interconnecting several PCs running ovs-rstp to check the correct negotiation of RSTP port roles and states both at startup and after the addition or the removal of links and switches.
 
-The need to test our implementation on more complex networks drove us towards the use of [Mininet](http://mininet.org/) simulator equipped with our modified Open vSwitch on nodes, which enabled us to create more complex topologies, with an arbitrary number of nodes and endpoints.
+The need to test our implementation on more complex networks drove us towards the use of the [Mininet](http://mininet.org/) simulator equipped with our modified Open vSwitch on nodes, which enabled us to create more complex topologies, with an arbitrary number of nodes and endpoints.
 
 ### Test topology
 The next figure shows the test network topology. There are four nodes, connected by five links and two endpoints, all the bridges and ports have the same priority. The default priority for a bridge is `80:00`, while for a port is `80`.
