@@ -1,28 +1,28 @@
 Our first tests have been carried out by interconnecting several PCs running ovs-rstp to check the correct negotiation of RSTP port roles and states both at startup and after the addition or the removal of links and switches.
 
-The need to test our implementation on more complex networks drove us towards the use of [Mininet](http://mininet.org/) simulator with our modified Open vSwitch on nodes, which enabled us to create more complex topologies, with an arbitrary number of nodes and endpoints.
+The need to test our implementation on more complex networks drove us towards the use of [Mininet](http://mininet.org/) simulator equipped with our modified Open vSwitch on nodes, which enabled us to create more complex topologies, with an arbitrary number of nodes and endpoints.
 
 ### Test topology
-The next figure shows the test network topology. There are four nodes, connected by five links and two endpoints, all the bridges and ports have the same priority. The default priority for a bridge is 80:00, while for a port is 80.
+The next figure shows the test network topology. There are four nodes, connected by five links and two endpoints, all the bridges and ports have the same priority. The default priority for a bridge is `80:00`, while for a port is `80`.
 
 ![](img/fig1.png)
 
 ### Network configuration at startup
-Every bridge port can be in the following **states**:
-* (D) Discarding Port: a port that receives and processes Bridge Protocol Data Units (BPDUs), it does not execute the learning and forwarding processes;
-* (L) Learning Port: a port that receives and processes BPDUs, executes the learning process, but not the forwarding one;
-* (F) Forwarding Port: a port that receives and processes BPDUs and executes both the learning and the forwarding processes.
+A RSTP bridge port can be in the following **states**:
+* (`D`) Discarding Port: a port that receives and processes Bridge Protocol Data Units (BPDUs), it does not execute the learning and forwarding processes;
+* (`L`) Learning Port: a port that receives and processes BPDUs, executes the learning process, but not the forwarding one;
+* (`F`) Forwarding Port: a port that receives and processes BPDUs and executes both the learning and the forwarding processes.
 
-RSTP assign to each port a role, which determines the port state. The possible roles are:
-* (R) Root Port: the port which can reach the Root Bridge with the lower path cost;
-* (D) Designated Port: a port that serves a LAN, allowing it to reach the Root Bridge with the lower cost available;
-* (A) Alternate Port: a port that offers an alternative path towards the Root Bridge; it can be used when a fault occurres;
-* (B) Backup Port: a port that provides an alternative path towards the Root Bridge to a LAN;
-* (D) Disabled Port: a non-operative port, excluded from the active topology.
+RSTP assigns to each port a **role**, which determines the port state. The possible roles are:
+* (`R`) Root Port: the port which can reach the Root Bridge with the lower path cost;
+* (`D`) Designated Port: a port that serves a LAN, allowing it to reach the Root Bridge with the lower cost available;
+* (`A`) Alternate Port: a port that offers an alternative path towards the Root Bridge; it can be used when a fault occurres;
+* (`B`) Backup Port: a port that provides an alternative path towards the Root Bridge to a LAN;
+* (`D`) Disabled Port: a non-operative port, excluded from the active topology.
 
 ![](img/legenda.png)
 
-RSTP configures the network as shown in the next figure. The Root Bridge is the one with the lower bridge ID and any other bridge configures its own ports to reach it with the lower cost. In this case the Root Bridge is OVS-bridge1 and because all the links have the same cost, the choice is made based on the port IDs (the lower the better). Links with a red "X" are excluded from the active topology.
+RSTP configures the network as shown in the next figure. The Root Bridge is the one with the lower bridge ID and any other bridge configures its own ports to reach it with the lower cost. In this case the Root Bridge is _OVS-bridge1_ and because all the links have the same cost, the choice is made based on the port IDs (the lower the better). Links with a red "X" are excluded from the active topology.
 
 ![](img/fig2.png)
 
