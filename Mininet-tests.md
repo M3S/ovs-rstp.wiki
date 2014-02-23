@@ -75,7 +75,7 @@ RSTP reconfigures the network and the bridges will update their configurations a
 
 ![](img/fig3.png)
 
-Now, for example, _OVS-bridge4_ recognizes OVS-bridge2 as the Root Bridge.
+Now, for example, _OVS-bridge4_ recognizes _OVS-bridge2_ as the Root Bridge.
 
 ```
 root@mininet-vm:/home/mininet# ovs-vsctl list b s4
