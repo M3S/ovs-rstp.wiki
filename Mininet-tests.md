@@ -26,22 +26,11 @@ RSTP configures the network as shown in the next figure. The Root Bridge is the 
 
 ![](img/fig2.png)
 
-As an example, the command ovs-vsctl list b s4 shows the information about the OVS-bridge4:
+As an example, the command `ovs-vsctl list b s4` shows the information about _OVS-bridge4_:
 
 ```
 root@mininet-vm:/home/mininet# ovs-vsctl list b s4
-_uuid               : 78ebdd83-85e6-4e5d-ac58-b5a880da8305
-controller          : []
-datapath_id         : "0000000000000004"
-datapath_type       : ""
-external_ids        : {}
-fail_mode           : standalone
-flood_vlans         : []
-flow_tables         : {}
-ipfix               : []
-mirrors             : []
-name                : "s4"
-netflow             : []
+...
 other_config        : {datapath-id="0000000000000004", rstp-address="44:44:44:44:44:44"}
 ports               : [021969ad-364a-49b6-9333-d03db5d0dc20, 433aeb44-e02c-43a7-ae7c-fa0609959bee, 79dafe49-62c0-4d8f-b435-54f65d835c1d, 947659fa-f20f-42bb-863c-50409d530394, dea63ffe-45b6-491a-9dec-ee38ead4f7a5]
 protocols           : []
@@ -52,7 +41,7 @@ status              : {}
 stp_enable          : false
 ```
 
-In the _rstp\_status_ field it is possible to notice that _OVS-bridge4_ recognizes _OVS-bridge1_ as the Root Bridge and that it can be reached from the interface _eth4_. Interfaces _eth2_ and _eth3_ are set to _Alternate/Discarding_ to avoid network loops.
+In the `rstp_status` field it is possible to notice that _OVS-bridge4_ recognizes _OVS-bridge1_ as the Root Bridge and that it can be reached from the interface _eth4_. Interfaces _eth2_ and _eth3_ are set to _Alternate/Discarding_ to avoid network loops.
 
 If h1 pings h2, packets will flow towards _OVS-bridge3_, _OVS-bridge1_ and _OVS-bridge4_.
 
@@ -69,12 +58,10 @@ _OVS-bridge2_ will send BPDUs on its interfaces, containing information about th
 
 ```
 root@mininet-vm:/home/mininet# tcpdump -i s2-eth2 -X
-tcpdump: WARNING: s2-eth2: no IPv4 address assigned
-tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
 listening on s2-eth2, link-type EN10MB (Ethernet), capture size 65535 bytes
 14:29:07.189363 STP 802.1w, Rapid STP, Flags [Learn, Forward], bridge-id 8000.22:22:22:22:22:22.8002, length 36
-        0x0000:  4242 0300 0002 023c 8000 1111 1111 1111  BB.....<........
-        0x0010:  0000 07d0 8000 2222 2222 2222 8002 0100  ......""""""....
+        0x0000:  4242 0300 0002 023c 8000 1111 1111 1111  
+        0x0010:  0000 07d0 8000 2222 2222 2222 8002 0100  
         0x0020:  1400 0200 0f00 00        
 ```
 
@@ -92,18 +79,7 @@ Now, for example, _OVS-bridge4_ recognizes OVS-bridge2 as the Root Bridge.
 
 ```
 root@mininet-vm:/home/mininet# ovs-vsctl list b s4
-_uuid               : 78ebdd83-85e6-4e5d-ac58-b5a880da8305
-controller          : []
-datapath_id         : "0000000000000004"
-datapath_type       : ""
-external_ids        : {}
-fail_mode           : standalone
-flood_vlans         : []
-flow_tables         : {}
-ipfix               : []
-mirrors             : []
-name                : "s4"
-netflow             : []
+...
 other_config        : {datapath-id="0000000000000004", rstp-address="44:44:44:44:44:44"}
 ports               : [021969ad-364a-49b6-9333-d03db5d0dc20, 433aeb44-e02c-43a7-ae7c-fa0609959bee, 79dafe49-62c0-4d8f-b435-54f65d835c1d, 947659fa-f20f-42bb-863c-50409d530394, dea63ffe-45b6-491a-9dec-ee38ead4f7a5]
 protocols           : []
@@ -114,16 +90,14 @@ status              : {}
 stp_enable          : false
 ```
 
-_OVS-bridge2_ will now send BPDUs saying to be the Root Bridge.
+_OVS-bridge2_ will now send BPDUs claiming to be the Root Bridge.
 
 ```
 root@mininet-vm:/home/mininet# tcpdump -i s2-eth2 -X
-tcpdump: WARNING: s2-eth2: no IPv4 address assigned
-tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
 listening on s2-eth2, link-type EN10MB (Ethernet), capture size 65535 bytes
 15:07:06.156597 STP 802.1w, Rapid STP, Flags [Learn, Forward], bridge-id 7000.22:22:22:22:22:22.8002, length 36
-        0x0000:  4242 0300 0002 023c 7000 2222 2222 2222  BB.....<p.""""""
-        0x0010:  0000 0000 7000 2222 2222 2222 8002 0000  ....p.""""""....
+        0x0000:  4242 0300 0002 023c 7000 2222 2222 2222  
+        0x0010:  0000 0000 7000 2222 2222 2222 8002 0000  
         0x0020:  1400 0200 0f00 00
 ```
 
