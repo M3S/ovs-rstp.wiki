@@ -22,7 +22,7 @@ RSTP assigns to each port a **role**, which determines the port state. The possi
 
 ![](img/legenda.png)
 
-RSTP configures the network as shown in the next figure. The Root Bridge is the one with the lower bridge ID and any other bridge configures its own ports to reach it with the lower cost. In this case the Root Bridge is _OVS-bridge1_ and because all the links have the same cost, the choice is made based on the port IDs (the lower the better). Links with a red "X" are excluded from the active topology.
+RSTP configures the network as shown in the next figure. The Root Bridge is the one with the lower bridge ID and any other bridge configures its own ports to reach it with the lower cost. In this case the Root Bridge is _OVS-bridge1_. Links with a red "X" are excluded from the active topology.
 
 ![](img/fig2.png)
 
