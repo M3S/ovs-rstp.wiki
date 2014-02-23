@@ -2,7 +2,7 @@ We perfomed a set of interoperability tests between **ovs-rstp** and two commerc
 
 ![](img/fig5.png)
 
-We then monitored the Root Bridge election process. RSTP configured the network as shown in next figure. The Cisco 3550 is elected as the Root Bridge, due to its lower ID.
+We then monitored the Root Bridge election process. RSTP configured the network as shown in the next figure. The Cisco 3550 is elected as the Root Bridge, due to its lower ID.
 
 ![](img/fig6.png)
 
